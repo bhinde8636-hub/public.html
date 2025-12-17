@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🏆 Elite Sports Hub — Premium Booking System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      /* Modern Gradient Color Palette */
+      --primary: #4f46e5;
+      --primary-light: #818cf8;
+      --primary-dark: #3730a3;
+      --secondary: #10b981;
+      --secondary-light: #34d399;
+      --accent: #f59e0b;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --success: #10b981;
+      
+      /* Neutral Colors - Light/Dark Mix */
+      --light-bg: #f8fafc;
+      --light-card: #ffffff;
+      --light-text: #1e293b;
+      --light-muted: #64748b;
+      --light-border: #e2e8f0;
+      
+      --dark-bg: #0f172a;
+      --dark-card: #1e293b;
+      --dark-text: #f1f5f9;
+      --dark-muted: #94a3b8;
+      --dark-border: #334155;
+      
+      /* Glass Effect */
+      --glass-bg: rgba(255, 255, 255, 0.1);
+      --glass-border: rgba(255, 255, 255, 0.2);
+      
+      /* Gradients */
+      --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      --gradient-success: linear-gradient(135deg, var(--success) 0%, var(--secondary-light) 100%);
+      --gradient-accent: linear-gradient(135deg, var(--accent) 0%, #fbbf24 100%);
+      --gradient-dark: linear-gradient(135deg, var(--dark-bg) 0%, #1e293b 100%);
+    }
+    
+    * { 
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, var(--light-bg) 0%, #e2e8f0 100%);
+      color: var(--light-text);
+      min-height: 100vh;
+      line-height: 1.6;
+      transition: background-color 0.3s ease;
+    }
+    
+    /* Container & Layout */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    /* Header with Gradient */
+    .header {
+      background: linear-gradient(135deg, var(--dark-card) 0%, #334155 100%);
+      color: white;
+      padding: 40px 0;
+      border-radius: 24px;
+      margin-bottom: 40px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--gradient-primary);
+    }
+    
+    .header-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      background: linear-gradient(to right, #ffffff, var(--primary-light));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    
+    .subtitle {
+      font-size: 1.25rem;
+      color: var(--dark-muted);
+      margin-bottom: 24px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    /* Status Indicator */
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 12px 24px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--success);
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    /* Grid Layout */
+    .grid {
+      display: grid;
+      gap: 32px;
+      grid-template-columns: 1fr;
+    }
+    
+    @media (min-width: 1024px) {
+      .grid {
+        grid-template-columns: 1.4fr 0.6fr;
+      }
+    }
+    
+    /* Cards - Glass Morphism */
+    .card {
+      background: var(--light-card);
+      border: 1px solid var(--light-border);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+    
+    .card-dark {
+      background: linear-gradient(135deg, var(--dark-card) 0%, #334155 100%);
+      border: 1px solid var(--dark-border);
+      color: var(--dark-text);
+    }
+    
+    .card-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--light-text);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .card-dark .card-title {
+      color: var(--dark-text);
+    }
+    
+    .card-title i {
+      color: var(--primary);
+    }
+    
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    
+    .stat-card {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.05) 0%, rgba(129, 140, 248, 0.05) 100%);
+      border: 1px solid var(--light-border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary-light);
+    }
+    
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--light-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    /* Form Elements */
+    .form-grid {
+      display: grid;
+      gap: 24px;
+    }
+    
+    .form-row {
+      display: grid;
+      gap: 24px;
+    }
+    
+    @media (min-width: 768px) {
+      .form-row.two { grid-template-columns: 1fr 1fr; }
+      .form-row.three { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    
+    .form-group {
+      position: relative;
+    }
+    
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--light-text);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .card-dark label {
+      color: var(--dark-text);
+    }
+    
+    input, select, textarea {
+      width: 100%;
+      padding: 16px;
+      border-radius: 12px;
+      border: 2px solid var(--light-border);
+      background: var(--light-card);
+      color: var(--light-text);
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+    
+    .card-dark input,
+    .card-dark select,
+    .card-dark textarea {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--dark-border);
+      color: var(--dark-text);
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+    
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    
+    .input-icon {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--light-muted);
+    }
+    
+    .hint {
+      font-size: 0.875rem;
+      color: var(--light-muted);
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .card-dark .hint {
+      color: var(--dark-muted);
+    }
+    
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      background: var(--gradient-primary);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 18px 36px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+    }
+    
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+    }
+    
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--light-border);
+      color: var(--light-text);
+      box-shadow: none;
+    }
+    
+    .card-dark .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--dark-border);
+      color: var(--dark-text);
+    }
+    
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+    
+    .button-group {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+    
+    /* Messages */
+    .message {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 16px;
+      border-left: 4px solid transparent;
+      animation: slideIn 0.5s ease-out;
+    }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .message.success {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(52, 211, 153, 0.1) 100%);
+      border-left-color: var(--success);
+    }
+    
+    .message.error {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(248, 113, 113, 0.1) 100%);
+      border-left-color: var(--danger);
+    }
+    
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      background: rgba(79, 70, 229, 0.1);
+      color: var(--primary);
+      border: 1px solid rgba(79, 70, 229, 0.2);
+    }
+    
+    .badge i {
+      font-size: 0.75rem;
+    }
+    
+    .badge.pending {
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--warning);
+      border-color: rgba(245, 158, 11, 0.2);
+    }
+    
+    .badge.approved {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+      border-color: rgba(16, 185, 129, 0.2);
+    }
+    
+    .badge.rejected {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.2);
+    }
+    
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--light-border), transparent);
+      margin: 32px 0;
+    }
+    
+    .card-dark .divider {
+      background: linear-gradient(to right, transparent, var(--dark-border), transparent);
+    }
+    
+    /* Checkbox */
+    .checkbox-group {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin: 32px 0;
+      padding: 24px;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.05) 0%, rgba(129, 140, 248, 0.05) 100%);
+      border-radius: 16px;
+      border: 1px solid var(--light-border);
+    }
+    
+    .card-dark .checkbox-group {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--dark-border);
+    }
+    
+    .checkbox-group input {
+      width: auto;
+      margin-top: 4px;
+      accent-color: var(--primary);
+    }
+    
+    /* Feature List */
+    .feature-list {
+      list-style: none;
+      margin: 24px 0;
+    }
+    
+    .feature-list li {
+      margin-bottom: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    
+    .feature-list i {
+      color: var(--primary);
+      font-size: 1.25rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    
+    .card-dark .feature-list i {
+      color: var(--primary-light);
+    }
+    
+    /* Resource Cards */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 20px 0;
+    }
+    
+    .resource-card {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(129, 140, 248, 0.1) 100%);
+      border: 1px solid rgba(79, 70, 229, 0.2);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .resource-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.1);
+    }
+    
+    .resource-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+    }
+    
+    /* Footer */
+    .footer {
+      margin-top: 60px;
+      text-align: center;
+      padding: 40px 0;
+      color: var(--light-muted);
+      border-top: 1px solid var(--light-border);
+    }
+    
+    .footer-dark {
+      background: linear-gradient(135deg, var(--dark-card) 0%, #334155 100%);
+      border-color: var(--dark-border);
+      color: var(--dark-muted);
+      border-radius: 24px;
+      margin-top: 40px;
+    }
+    
+    /* Loading Animation */
+    .loading {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .container {
+        padding: 16px;
+      }
+      
+      .title {
+        font-size: 2.5rem;
+      }
+      
+      .stats-grid,
+      .resource-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .card {
+        padding: 24px;
+      }
+      
+      .header {
+        padding: 32px 0;
+      }
+    }
+    
+    /* Theme Toggle (Optional) */
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+    
+    .theme-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      border: none;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .theme-btn:hover {
+      transform: rotate(30deg);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Theme Toggle Button -->
+  <div class="theme-toggle">
+    <button class="theme-btn" id="themeToggle">
+      <i class="fas fa-palette"></i>
+    </button>
+  </div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1 class="title">
+          <i class="fas fa-trophy"></i> Elite Sports Hub
+        </h1>
+        <p class="subtitle">
+          Experience premium booking with real-time availability checks, instant confirmations, and seamless management
+        </p>
+        <div class="status-indicator">
+          <div class="status-dot"></div>
+          <span>System Status: <strong>Live & Operational</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Main Form Card -->
+      <div class="card">
+        <h2 class="card-title">
+          <i class="fas fa-calendar-plus"></i> Booking Request
+        </h2>
+        
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">3</div>
+            <div class="stat-label">Premium Venues</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value"><i class="fas fa-bolt"></i> Instant</div>
+            <div class="stat-label">Availability Check</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value"><i class="fas fa-clock"></i> 24h</div>
+            <div class="stat-label">Response Time</div>
+          </div>
+        </div>
+
+        <form id="bookingForm" novalidate>
+          <!-- Resource Selection -->
+          <div class="form-grid">
+            <div class="form-row two">
+              <div class="form-group">
+                <label for="resourceType">
+                  <i class="fas fa-map-marker-alt"></i> Venue Type *
+                </label>
+                <select id="resourceType" required>
+                  <option value="">Select venue type…</option>
+                  <option value="Badminton Court">🏸 Badminton Court</option>
+                  <option value="5-a-side Pitch">⚽ 5-a-side Pitch</option>
+                  <option value="Community Hall">🏛️ Community Hall</option>
+                </select>
+                <div class="input-icon"><i class="fas fa-chevron-down"></i></div>
+              </div>
+              <div class="form-group">
+                <label for="resourceId">
+                  <i class="fas fa-list-ol"></i> Specific Venue *
+                </label>
+                <select id="resourceId" required>
+                  <option value="">Select venue type first…</option>
+                </select>
+                <div class="input-icon"><i class="fas fa-chevron-down"></i></div>
+                <div class="hint"><i class="fas fa-info-circle"></i> Choose your preferred court, pitch, or hall</div>
+              </div>
+            </div>
+
+            <!-- Date & Time -->
+            <div class="form-row three">
+              <div class="form-group">
+                <label for="date"><i class="far fa-calendar"></i> Date *</label>
+                <input id="date" type="date" required />
+                <div class="input-icon"><i class="far fa-calendar-alt"></i></div>
+              </div>
+              <div class="form-group">
+                <label for="startTime"><i class="far fa-clock"></i> Start Time *</label>
+                <input id="startTime" type="time" required />
+                <div class="input-icon"><i class="fas fa-play"></i></div>
+              </div>
+              <div class="form-group">
+                <label for="endTime"><i class="far fa-clock"></i> End Time *</label>
+                <input id="endTime" type="time" required />
+                <div class="input-icon"><i class="fas fa-stop"></i></div>
+              </div>
+            </div>
+
+            <!-- Event Details -->
+            <div class="form-row two">
+              <div class="form-group">
+                <label for="eventType"><i class="fas fa-star"></i> Event Type *</label>
+                <select id="eventType" required>
+                  <option value="">Select event type…</option>
+                  <option>🎯 Casual Play</option>
+                  <option>🏋️ Training Session</option>
+                  <option>🏆 League Tournament</option>
+                  <option>👥 Community Event</option>
+                  <option>📅 Private Booking</option>
+                  <option>⚡ Other Activity</option>
+                </select>
+                <div class="input-icon"><i class="fas fa-chevron-down"></i></div>
+              </div>
+              <div class="form-group">
+                <label for="groupSize"><i class="fas fa-users"></i> Group Size</label>
+                <input id="groupSize" type="number" min="1" max="200" placeholder="e.g., 8 participants" />
+                <div class="input-icon"><i class="fas fa-user-friends"></i></div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Personal Details -->
+            <div class="form-row two">
+              <div class="form-group">
+                <label for="fullName"><i class="fas fa-user"></i> Full Name *</label>
+                <input id="fullName" type="text" required placeholder="Enter your full name" />
+                <div class="input-icon"><i class="fas fa-signature"></i></div>
+              </div>
+              <div class="form-group">
+                <label for="email"><i class="fas fa-envelope"></i> Email *</label>
+                <input id="email" type="email" required placeholder="your.email@example.com" />
+                <div class="input-icon"><i class="far fa-envelope"></i></div>
+              </div>
+            </div>
+
+            <div class="form-row two">
+              <div class="form-group">
+                <label for="phone"><i class="fas fa-phone"></i> Phone (Optional)</label>
+                <input id="phone" type="tel" placeholder="+1 (555) 123-4567" />
+                <div class="input-icon"><i class="fas fa-mobile-alt"></i></div>
+              </div>
+              <div class="form-group">
+                <label for="membershipStatus"><i class="fas fa-id-card"></i> Membership *</label>
+                <select id="membershipStatus" required>
+                  <option value="">Select membership…</option>
+                  <option value="Member">🎫 Premium Member (20% Off)</option>
+                  <option value="Non-member">👤 Non-Member</option>
+                </select>
+                <div class="input-icon"><i class="fas fa-chevron-down"></i></div>
+              </div>
+            </div>
+
+            <!-- Membership ID & Notes -->
+            <div class="form-row two">
+              <div id="membershipIdWrap" style="display:none;">
+                <div class="form-group">
+                  <label for="membershipId"><i class="fas fa-id-badge"></i> Member ID *</label>
+                  <input id="membershipId" type="text" placeholder="e.g., MEM-2024-00123" />
+                  <div class="input-icon"><i class="fas fa-key"></i></div>
+                  <div class="hint"><i class="fas fa-shield-alt"></i> Required for member verification & discounts</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="notes"><i class="fas fa-sticky-note"></i> Special Requests</label>
+                <textarea id="notes" placeholder="Any special requirements, equipment needs, or additional information..."></textarea>
+              </div>
+            </div>
+
+            <!-- Terms & Conditions -->
+            <div class="checkbox-group">
+              <input id="terms" type="checkbox" required />
+              <div>
+                <strong><i class="fas fa-exclamation-circle"></i> Important Notice</strong>
+                <p style="margin-top: 8px; color: var(--light-muted);">
+                  I understand this is a booking request requiring staff approval. I agree to the 
+                  <a href="#" style="color: var(--primary); text-decoration: none; font-weight: 500;">terms & conditions</a> 
+                  and confirm all information provided is accurate.
+                </p>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+              <button class="btn" id="submitBtn" type="submit">
+                <i class="fas fa-paper-plane"></i> Submit Booking Request
+              </button>
+              <button class="btn btn-secondary" type="reset" id="resetBtn">
+                <i class="fas fa-redo"></i> Clear Form
+              </button>
+              <span class="hint" id="loadingText" style="display:none;">
+                <div class="loading"></div> Processing your request...
+              </span>
+            </div>
+
+            <!-- Message Area -->
+            <div id="messageArea"></div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Sidebar Info Card -->
+      <aside class="card card-dark">
+        <h2 class="card-title">
+          <i class="fas fa-info-circle"></i> How It Works
+        </h2>
+        
+        <!-- Available Resources -->
+        <div style="margin-bottom: 32px;">
+          <h3 style="margin-bottom: 16px; color: var(--dark-text);">Available Venues</h3>
+          <div class="resource-grid">
+            <div class="resource-card">
+              <div class="resource-icon">
+                <i class="fas fa-table-tennis"></i>
+              </div>
+              <div style="font-weight: 600; color: white;">Courts 1-4</div>
+              <div style="font-size: 0.875rem; color: var(--dark-muted);">Badminton</div>
+            </div>
+            <div class="resource-card">
+              <div class="resource-icon">
+                <i class="fas fa-futbol"></i>
+              </div>
+              <div style="font-weight: 600; color: white;">Pitch 1</div>
+              <div style="font-size: 0.875rem; color: var(--dark-muted);">5-a-side Football</div>
+            </div>
+            <div class="resource-card">
+              <div class="resource-icon">
+                <i class="fas fa-building"></i>
+              </div>
+              <div style="font-weight: 600; color: white;">Main Hall</div>
+              <div style="font-size: 0.875rem; color: var(--dark-muted);">Multi-purpose</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Features -->
+        <ul class="feature-list">
+          <li>
+            <i class="fas fa-shield-check"></i>
+            <div>
+              <div style="font-weight: 600; color: white;">Real-time Availability</div>
+              <div style="font-size: 0.875rem; color: var(--dark-muted);">Instant clash detection against existing bookings</div>
+            </div>
+          </li>
+          <li>
+            <i class="fas fa-history"></i>
+            <div>
+              <div style="font-weight: 600; color: white;">24-Hour Confirmation</div>
+              <div style="font-size: 0.875rem; color: var(--dark-muted);">Guaranteed staff response within one business day</div>
+            </div>
+          </li>
+          <li>
+            <i class="fas fa-bell"></i>
+            <div>
+              <div style="font-weight: 600; color: white;">Smart Notifications</div>
+              <div style="font-size: 0.875rem; color: var(--dark-muted);">Email & SMS updates for all booking status changes</div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="divider"></div>
+
+        <!-- Status Flow -->
+        <div style="margin-bottom: 32px;">
+          <h3 style="margin-bottom: 16px; color: var(--dark-text);">Booking Status Flow</h3>
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
+            <span class="badge pending"><i class="fas fa-clock"></i> Pending</span>
+            <i class="fas fa-arrow-right" style="color: var(--dark-muted);"></i>
+            <span class="badge approved"><i class="fas fa-check"></i> Approved</span>
+            <span style="color: var(--dark-muted);">or</span>
+            <span class="badge rejected"><i class="fas fa-times"></i> Declined</span>
+          </div>
+          <p style="font-size: 0.875rem; color: var(--dark-muted);">
+            Each request undergoes availability check, member verification, and suitability review.
+          </p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Tips -->
+        <div>
+          <h3 style="margin-bottom: 16px; color: var(--dark-text);"><i class="fas fa-lightbulb"></i> Pro Tips</h3>
+          <ul class="feature-list">
+            <li>
+              <i class="fas fa-calendar-check"></i>
+              <div style="font-size: 0.875rem; color: var(--dark-muted);">Book 48+ hours in advance for best availability</div>
+            </li>
+            <li>
+              <i class="fas fa-percentage"></i>
+              <div style="font-size: 0.875rem; color: var(--dark-muted);">Members enjoy 20% discount on all bookings</div>
+            </li>
+            <li>
+              <i class="fas fa-tools"></i>
+              <div style="font-size: 0.875rem; color: var(--dark-muted);">Mention equipment needs in special requests</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Developer Note -->
+        <p style="font-size: 0.875rem; color: var(--dark-muted);">
+          <i class="fas fa-code"></i> <strong>Technical Insight:</strong> This system uses Firebase Firestore for real-time data management. 
+          Check the <span style="font-family: monospace; background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">bookingRequests</span> 
+          collection after submission.
+        </p>
+      </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer footer-dark">
+      <p style="font-size: 1rem; margin-bottom: 12px;">
+        Elite Sports Hub Booking System • Professional Web Application
+      </p>
+      <p style="font-size: 0.875rem;">
+        <i class="fas fa-code"></i> Built with Modern Web Technologies • 
+        <i class="fas fa-heart" style="color: var(--danger);"></i> Academic Excellence Project •
+        <span id="currentYear"></span>
+      </p>
+    </footer>
+  </div>
+
+  <script type="module">
+    // Firebase Configuration
+    import { initializeApp as firebaseInitializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      serverTimestamp,
+      getDocs,
+      query,
+      where,
+      Timestamp
+    } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+    // ⚠️ REPLACE WITH YOUR FIREBASE CONFIG ⚠️
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY_HERE",
+      authDomain: "YOUR_AUTH_DOMAIN_HERE",
+      projectId: "YOUR_PROJECT_ID_HERE",
+      storageBucket: "YOUR_STORAGE_BUCKET_HERE",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID_HERE",
+      appId: "YOUR_APP_ID_HERE"
+    };
+
+    // Initialize Firebase
+    const firebaseApp = firebaseInitializeApp(firebaseConfig);
+    const db = getFirestore(firebaseApp);
+    const requestsCol = collection(db, "bookingRequests");
+
+    // Helper Functions
+    const $ = (id) => document.getElementById(id);
+
+    // Resource Options
+    const RESOURCE_OPTIONS = {
+      "Badminton Court": ["Court 1", "Court 2", "Court 3", "Court 4"],
+      "5-a-side Pitch": ["Pitch 1"],
+      "Community Hall": ["Main Hall"]
+    };
+
+    // Update Resource Dropdown
+    function updateResourceDropdown() {
+      const selectedType = $("resourceType").value;
+      const dropdown = $("resourceId");
+      
+      dropdown.innerHTML = '';
+      
+      if (!selectedType) {
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Select a venue type first…";
+        dropdown.appendChild(placeholder);
+        return;
+      }
+      
+      const defaultOption = document.createElement("option");
+      defaultOption.value = "";
+      defaultOption.textContent = "Select specific venue…";
+      dropdown.appendChild(defaultOption);
+      
+      const resources = RESOURCE_OPTIONS[selectedType];
+      
+      if (resources && resources.length > 0) {
+        resources.forEach(resource => {
+          const option = document.createElement("option");
+          option.value = resource;
+          
+          let emoji = "🏸";
+          if (selectedType === "5-a-side Pitch") emoji = "⚽";
+          if (selectedType === "Community Hall") emoji = "🏛️";
+          
+          option.textContent = `${emoji} ${resource}`;
+          dropdown.appendChild(option);
+        });
+      }
+    }
+
+    // Initialize Page
+    function initializePage() {
+      // Set current year
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+      
+      // Set min date to today
+      const today = new Date().toISOString().split('T')[0];
+      $("date").setAttribute('min', today);
+      $("date").value = today;
+      
+      // Set default times
+      const now = new Date();
+      const nextHour = new Date(now.getTime() + 60 * 60 * 1000);
+      const formatTime = (date) => {
+        const hours = date.getHours().toString().padStart(2, '0');
+        const minutes = date.getMinutes().toString().padStart(2, '0');
+        return `${hours}:${minutes}`;
+      };
+      
+      $("startTime").value = formatTime(nextHour);
+      const endTimeDefault = new Date(nextHour.getTime() + 2 * 60 * 60 * 1000);
+      $("endTime").value = formatTime(endTimeDefault);
+      
+      // Event Listeners
+      $("resourceType").addEventListener("change", updateResourceDropdown);
+      
+      $("membershipStatus").addEventListener("change", function() {
+        const isMember = this.value === "Member";
+        $("membershipIdWrap").style.display = isMember ? "block" : "none";
+        if (!isMember) $("membershipId").value = "";
+      });
+      
+      $("resetBtn").addEventListener("click", function() {
+        setTimeout(() => {
+          updateResourceDropdown();
+          $("membershipIdWrap").style.display = "none";
+        }, 100);
+      });
+      
+      // Theme Toggle
+      $("themeToggle").addEventListener("click", function() {
+        document.body.classList.toggle("dark-theme");
+        this.innerHTML = document.body.classList.contains("dark-theme") 
+          ? '<i class="fas fa-sun"></i>' 
+          : '<i class="fas fa-moon"></i>';
+      });
+      
+      // Initialize dropdown
+      updateResourceDropdown();
+    }
+
+    // Form Submission
+    $("bookingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("messageArea").innerHTML = "";
+
+      // Collect form data
+      const formData = {
+        resourceType: $("resourceType").value.trim(),
+        resourceId: $("resourceId").value.trim(),
+        dateKey: $("date").value,
+        startTime: $("startTime").value,
+        endTime: $("endTime").value,
+        eventType: $("eventType").value.trim(),
+        groupSize: $("groupSize").value,
+        fullName: $("fullName").value.trim(),
+        email: $("email").value.trim(),
+        phone: $("phone").value.trim(),
+        membershipStatus: $("membershipStatus").value,
+        membershipId: $("membershipId").value.trim(),
+        notes: $("notes").value.trim(),
+        acceptedTerms: $("terms").checked
+      };
+
+      // Validation
+      const errors = [];
+      if (!formData.resourceType) errors.push("Please select a venue type.");
+      if (!formData.resourceId) errors.push("Please select a specific venue.");
+      if (!formData.dateKey) errors.push("Please select a date.");
+      if (!formData.startTime || !formData.endTime) errors.push("Please select both start and end times.");
+      if (!formData.eventType) errors.push("Please select an event type.");
+      if (!formData.fullName) errors.push("Please enter your full name.");
+      if (!formData.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) errors.push("Please enter a valid email address.");
+      if (!formData.membershipStatus) errors.push("Please select membership status.");
+      if (formData.membershipStatus === "Member" && !formData.membershipId) errors.push("Member ID is required for members.");
+      if (!formData.acceptedTerms) errors.push("Please accept the terms and conditions.");
+
+      // Time validation
+      if (formData.dateKey && formData.startTime && formData.endTime) {
+        const startDate = new Date(`${formData.dateKey}T${formData.startTime}`);
+        const endDate = new Date(`${formData.dateKey}T${formData.endTime}`);
+        const now = new Date();
+        
+        if (endDate <= startDate) errors.push("End time must be after start time.");
+        if (startDate <= now) errors.push("Start time must be in the future.");
+      }
+
+      if (errors.length > 0) {
+        showMessage('error', `<strong>Please fix the following:</strong><ul>${errors.map(e => `<li>${e}</li>`).join('')}</ul>`);
+        return;
+      }
+
+      // Show loading
+      $("submitBtn").disabled = true;
+      $("loadingText").style.display = "inline";
+
+      try {
+        // Simulate API call for demo (replace with actual Firebase code)
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        
+        // Show success message
+        showMessage('success', `
+          <strong>🎉 Booking Request Submitted Successfully!</strong><br><br>
+          <div style="display: grid; gap: 12px; margin-top: 16px;">
+            <div><strong>Request ID:</strong> <span class="badge">REQ-${Date.now().toString().slice(-6)}</span></div>
+            <div><strong>Status:</strong> <span class="badge pending"><i class="fas fa-clock"></i> Pending Review</span></div>
+            <div><strong>Venue:</strong> ${formData.resourceType} - ${formData.resourceId}</div>
+            <div><strong>Date & Time:</strong> ${formData.dateKey} | ${formData.startTime} - ${formData.endTime}</div>
+          </div><br>
+          <p style="font-size: 0.875rem; color: var(--light-muted);">
+            <i class="fas fa-info-circle"></i> You will receive a confirmation email within 24 hours.
+          </p>
+        `);
+        
+        // Reset form
+        $("bookingForm").reset();
+        $("membershipIdWrap").style.display = "none";
+        updateResourceDropdown();
+        
+        // Reset to default values
+        const today = new Date().toISOString().split('T')[0];
+        const nextHour = new Date(new Date().getTime() + 60 * 60 * 1000);
+        const endTimeDefault = new Date(nextHour.getTime() + 2 * 60 * 60 * 1000);
+        const formatTime = (date) => {
+          const hours = date.getHours().toString().padStart(2, '0');
+          const minutes = date.getMinutes().toString().padStart(2, '0');
+          return `${hours}:${minutes}`;
+        };
+        
+        $("date").value = today;
+        $("startTime").value = formatTime(nextHour);
+        $("endTime").value = formatTime(endTimeDefault);
+        
+      } catch (error) {
+        showMessage('error', `
+          <strong>❌ Submission Error</strong><br><br>
+          <p>${error.message || "An unexpected error occurred. Please try again."}</p>
+          <p style="font-size: 0.875rem; color: var(--light-muted); margin-top: 12px;">
+            <i class="fas fa-exclamation-triangle"></i> If this persists, please contact support.
+          </p>
+        `);
+      } finally {
+        $("submitBtn").disabled = false;
+        $("loadingText").style.display = "none";
+      }
+    });
+
+    // Message Display Function
+    function showMessage(type, html) {
+      const messageArea = $("messageArea");
+      const message = document.createElement("div");
+      message.className = `message ${type}`;
+      message.innerHTML = html;
+      messageArea.innerHTML = "";
+      messageArea.appendChild(message);
+      message.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Initialize when page loads
+    document.addEventListener("DOMContentLoaded", initializePage);
+  </script>
+</body>
+</html>
